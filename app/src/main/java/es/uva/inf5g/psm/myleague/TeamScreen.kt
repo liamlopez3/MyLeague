@@ -138,6 +138,12 @@ fun TeamInfoCard(
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                CrestImage(
+                    url = team.crest,
+                    contentDescription = "Escudo de ${team.name}",
+                    size = 56.dp,
+                    modifier = Modifier.padding(end = 12.dp)
+                )
                 Text(
                     text = team.name,
                     style = MaterialTheme.typography.titleLarge,

@@ -62,13 +62,14 @@ data class Player(
 
 data class LeagueOption(
     val code: String,
-    val name: String
+    val name: String,
+    val emblem: String
 )
 
 val availableLeagues = listOf(
-    LeagueOption("PD","LaLiga"),
-    LeagueOption("PL", "Premier League"),
-    LeagueOption("SA", "Serie A"),
-    LeagueOption("BL1", "Bundesliga"),
-    LeagueOption("FL1", "Ligue 1")
+    LeagueOption("PD", "LaLiga", "https://crests.football-data.org/laliga.png"),
+    LeagueOption("PL", "Premier League", "https://crests.football-data.org/PL.png"),
+    LeagueOption("SA", "Serie A", "https://crests.football-data.org/c111.png"),
+    LeagueOption("BL1", "Bundesliga", "https://crests.football-data.org/BL1.png"),
+    LeagueOption("FL1", "Ligue 1", "https://crests.football-data.org/FL1.png")
 )

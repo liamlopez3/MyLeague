@@ -116,6 +116,11 @@ fun StandingRow(
             "${row.position}",
             modifier = Modifier.width(28.dp)
         )
+        CrestImage(
+            url = row.team.crest,
+            contentDescription = null,
+            modifier = Modifier.padding(end = 8.dp)
+        )
         Text(
             text = row.team.shortName,
             modifier = Modifier.weight(1f),

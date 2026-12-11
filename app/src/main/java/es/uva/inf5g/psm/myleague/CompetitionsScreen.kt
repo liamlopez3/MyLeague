@@ -88,9 +88,19 @@ fun LeagueCard(
             .clickable { onClick() },
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(text = league.name, fontWeight = FontWeight.Bold)
-            Text(text = league.code, style = MaterialTheme.typography.bodySmall)
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            CrestImage(
+                url = league.emblem,
+                contentDescription = null,
+                size = 40.dp
+            )
+            Column(modifier = Modifier.padding(start = 12.dp)) {
+                Text(text = league.name, fontWeight = FontWeight.Bold)
+                Text(text = league.code, style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }
@@ -110,10 +120,11 @@ fun FavoriteCard(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = Icons.Filled.Star,
-                contentDescription = null,
-                tint = Color(0xFFFFC107)
+            CrestImage(
+                url = favorite.crest,
+                contentDescription = "Escudo de ${favorite.name}",
+                size = 56.dp,
+                modifier = Modifier.padding(end = 12.dp)
             )
             Column(
                 modifier = Modifier
