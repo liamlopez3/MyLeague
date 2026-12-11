@@ -101,7 +101,7 @@ fun TeamInfoCard(team: TeamDetail) {
             )
             InfoLine(label = "Fundado", value = team.founded?.toString())
             InfoLine(label = "Estadio", value = team.venue)
-            InfoLine(label = "Colores", value = team.clubColors)
+            InfoLine(label = "Colores", value = team.clubColors?.let { translateColors(it) })
             InfoLine(label = "Entrenador", value = team.coach?.name)
         }
     }
@@ -125,7 +125,7 @@ fun PlayerRow(player: Player) {
         Column(modifier = Modifier.weight(1f)) {
             Text(text = player.name, fontWeight = FontWeight.Medium)
             Text(
-                text = player.position ?: "—",
+                text = player.position?.let { translatePositions(it) } ?: "—",
                 style = MaterialTheme.typography.bodySmall
             )
         }
