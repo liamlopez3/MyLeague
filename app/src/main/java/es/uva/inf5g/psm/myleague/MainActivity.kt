@@ -33,6 +33,9 @@ fun MyApp() {
             CompetitionsScreen(
                 onCompetitionClick = { code ->
                     navController.navigate("standings/$code")
+                },
+                onFavoriteClick = { teamId ->
+                    navController.navigate("team/$teamId")
                 }
             )
         }
