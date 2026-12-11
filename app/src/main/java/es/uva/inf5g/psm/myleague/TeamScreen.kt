@@ -1,32 +1,135 @@
 package es.uva.inf5g.psm.myleague
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import es.uva.inf5g.psm.myleague.data.Player
+import es.uva.inf5g.psm.myleague.data.TeamDetail
 
 @Composable
 fun TeamScreen(
     teamId: Int,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    viewModel: TeamViewModel = viewModel()
 ) {
+    LaunchedEffect(teamId) {
+        viewModel.loadTeam(teamId)
+    }
+
     Scaffold(
-        topBar = { LeagueTopBar(
-            title = "Equipo $teamId",
-            onBack = onBack
-        )
+        topBar = {
+            LeagueTopBar(
+                title = viewModel.team?.shortName ?: "Equipo",
+                onBack = onBack
+            )
         }
     ) { innerPadding ->
-        Column(
+        Box(
             modifier = Modifier
+                .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp)
         ) {
-            Text("Jugadores:")
+            val team = viewModel.team
+            when {
+                viewModel.isLoading -> {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                }
+                viewModel.errorMessage != null -> {
+                    Column(
+                        modifier = Modifier.align(Alignment.Center),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(text = viewModel.errorMessage ?: "")
+                        Button(onClick = { viewModel.loadTeam(teamId) }) {
+                            Text("Reintentar")
+                        }
+                    }
+                }
+                team != null -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        item { TeamInfoCard(team = team) }
+                        item {
+                            Text(
+                                text = "Plantilla (${team.squad.size})",
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+                        items(team.squad, key = { player -> player.id }) { player ->
+                            PlayerRow(player = player)
+                        }
+                    }
+                }
+            }
         }
     }
+}
+
+@Composable
+fun TeamInfoCard(team: TeamDetail) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(
+                text = team.name,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            InfoLine(label = "Fundado", value = team.founded?.toString())
+            InfoLine(label = "Estadio", value = team.venue)
+            InfoLine(label = "Colores", value = team.clubColors)
+            InfoLine(label = "Entrenador", value = team.coach?.name)
+        }
+    }
+}
+
+@Composable
+fun InfoLine(label: String, value: String?) {
+    if (!value.isNullOrBlank()) {
+        Text(text = "$label: $value")
+    }
+}
+
+@Composable
+fun PlayerRow(player: Player) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = player.name, fontWeight = FontWeight.Medium)
+            Text(
+                text = player.position ?: "—",
+                style = MaterialTheme.typography.bodySmall
+            )
+        }
+        Text(text = player.nationality ?: "")
+    }
+    HorizontalDivider()
 }
