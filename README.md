@@ -4,12 +4,6 @@ Android app to explore the top European football leagues: live standings, team d
 
 Final project for **Plataformas Software Móviles (PSM)**, Ingeniería Informática, Universidad de Valladolid (Segovia).
 
-## Screenshots
-
-| Competitions | Standings | Team details |
-|---|---|---|
-| ![Competitions](screenshots/competitions.png) | ![Standings](screenshots/standings.png) | ![Team details](screenshots/team.png) |
-
 ## Features
 
 - [x] **Competitions screen** with the five main leagues (LaLiga, Premier League, Serie A, Bundesliga and Ligue 1) and their emblems
