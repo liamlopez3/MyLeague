@@ -1,4 +1,4 @@
-package es.uva.inf5g.psm.myleague
+package es.uva.inf5g.psm.myleague.data
 
 data class StandingResponse(
     val competition: Competition,

@@ -1,5 +1,6 @@
-package es.uva.inf5g.psm.myleague
+package es.uva.inf5g.psm.myleague.data
 
+import es.uva.inf5g.psm.myleague.BuildConfig
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
